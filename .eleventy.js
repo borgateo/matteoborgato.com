@@ -37,7 +37,11 @@ module.exports = function (eleventyConfig) {
   });
 
   // Copy Image Folder to /_site
+  // Smart punctuation in markdown: ' -> ’, "…" -> “…”, -- -> –
+  eleventyConfig.amendLibrary("md", (md) => md.set({ typographer: true }));
+
   eleventyConfig.addPassthroughCopy("./source/static/img");
+  eleventyConfig.addPassthroughCopy("./source/static/fonts");
 
   // Copy Doc Folder to /_site
   eleventyConfig.addPassthroughCopy("./source/static/doc");

@@ -4,3 +4,12 @@
 
 [[plugins]]
 package = "@netlify/plugin-sitemap"
+
+# First-party page view pixel, served by the Raspberry Pi through Tailscale Funnel.
+# Same service as borgateo.com: it tells the two sites apart by Netlify's site ID.
+# See https://github.com/borgateo/blog-2025/tree/main/pixel
+[[redirects]]
+  from = "/p"
+  to = "https://raspberrypi.taildfd6ab.ts.net/p"
+  status = 200
+  force = true

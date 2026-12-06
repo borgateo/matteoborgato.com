@@ -2,8 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Crimson Pro (SIL Open Font License, see /static/fonts/OFL.txt), self-hosted:
+  no request leaves this site. Variable font, one file per style covers weights 200-900.
+*/
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/static/fonts/crimson-pro-normal-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/static/fonts/crimson-pro-normal-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/static/fonts/crimson-pro-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/static/fonts/crimson-pro-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/*
+  Fallback while Crimson Pro loads: Georgia scaled down to roughly match its
+  proportions, to limit layout shift. Tune size-adjust if text blocks jump.
+*/
+@font-face {
+  font-family: "crimson-pro-fallback";
+  src: local("Georgia");
+  size-adjust: 88%;
+  ascent-override: 92%;
+  descent-override: 25%;
+  line-gap-override: 0%;
+}
+
 body {
     position: relative;
+    font-weight: var(--body-weight, 250);   /* Crimson Pro is variable: light body text */
     background-color: #fefefe;
 }
 
@@ -34,14 +85,51 @@ body::after {
 }
 
 h1 {
-    @apply text-4xl tracking-tighter mb-3 text-center lg:text-7xl leading-tight;
+    @apply text-4xl tracking-tight mb-3 text-center lg:text-7xl leading-tight;
 }
 
 h3 {
     @apply text-2xl font-bold mb-3;
 }
 
-/* Syntax Highlighting*/
+/* With a 300 body, "bolder" would only reach 400: keep bold text really bold */
+b, strong {
+    font-weight: 700;
+}
+
+/* Every heading is bold here, so no <strong>/** or font-bold class is needed on them */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700;
+}
+
+/*
+  Reading rhythm for posts (sizes in em, so they follow prose-xl / prose-2xl).
+  Crimson Pro has a small x-height (~0.42): 1.5 keeps lines together better than 1.67.
+  Headings follow a golden-ratio scale (h2 = 1.618, h3 = 1.25) and sit closer
+  to the paragraph they introduce than to the one before.
+  `article[class]` outranks the typography plugin's `.prose-* :where(h2)` rules.
+*/
+article[class] {
+    font-variant-numeric: oldstyle-nums proportional-nums;
+}
+article[class] p,
+article[class] li {
+    line-height: 1.5;
+}
+article[class] h2 {
+    font-size: 1.618em;
+    line-height: 1.15;
+    margin-top: 1.7em;
+    margin-bottom: 0.45em;
+}
+article[class] h3 {
+    font-size: 1.25em;
+    line-height: 1.25;
+    margin-top: 1.6em;
+    margin-bottom: 0.4em;
+}
+
+/* Syntax Highlighting */
 
 body :not(pre) > code[class*="language-"],
 body pre[class*="language-"] {
