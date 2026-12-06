@@ -13,3 +13,10 @@ package = "@netlify/plugin-sitemap"
   to = "https://raspberrypi.taildfd6ab.ts.net/p"
   status = 200
   force = true
+
+# Posts moved to borgateo.com: matteoborgato.com no longer publishes any.
+[[redirects]]
+  from = "/posts/*"
+  to = "https://borgateo.com/posts/:splat"
+  status = 301
+  force = true
