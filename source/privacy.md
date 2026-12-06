@@ -29,6 +29,6 @@ Detailed records are kept for 13 months. After that only daily totals per page r
 
 Fonts and scripts are served from this site. The only other service that sees your request is [Netlify](https://www.netlify.com/privacy/), which hosts it.
 
-The counter is shared with my other blog, [borgateo.com](https://borgateo.com), and its code is public: [github.com/borgateo/blog-2025](https://github.com/borgateo/blog-2025/tree/main/pixel). IP geolocation by [DB-IP](https://db-ip.com).
+The counter is shared with my blog. IP geolocation by [DB-IP](https://db-ip.com).
 
 </article></div>
